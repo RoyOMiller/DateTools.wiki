@@ -3,39 +3,46 @@ Builds a date object, complete with methods for manipulating dates and times, vi
 
 Note, this set of functions may not behave properly for dates before the 1600's.
 
+
+***
 ### Features
 
-* Date Math 
-	* Provides full control over adding or subtracting all units of time from seconds to centuries.
-		* With months or larger units of time, DateTools automatically deals with leapyear and last day of month paradoxes by selecting the actual last day of the month rather than moving into the next month. 
+**Date Math** 
+* Provides full control over adding or subtracting all units of time from seconds to centuries.
+	* With months or larger units of time, DateTools automatically deals with leapyear and last day of month paradoxes by selecting the actual last day of the month rather than moving into the next month. 
 		
-			For example: 
-			* January 31 plus 1 month will equal Feburary 28 or Feburary 29 if it's a leap year
-			* January 31 plus 2 months will equal March 31
-			* January 31 plus 3 months will equal April 30
+		For example: 
+		* January 31 plus 1 month will equal Feburary 28 or Feburary 29 if it's a leap year
+		* January 31 plus 2 months will equal March 31
+		* January 31 plus 3 months will equal April 30
+
 	* Calculate complex operations like:
-	* 4th Thrusday in November
+		* 4th Thursday in November
 
-    MyDate := New Date("Nov 1")
-    MyDate.Format := "yyyy MMM dd, dddd
-    MsgBox, % "Thansksgiving will be on '" . MyDate.Add({Thrusdays:4}) . "'"
+			>    MyDate := New Date("Nov 1")
+			>    MyDate.Format := "yyyy MMM dd, dddd
+			>    MsgBox, % "Thansksgiving will be on '" . MyDate.Add({Thrusdays:4}) . "'"
 	
-	* Second Tuesday after the First Sunday in June
+		* Second Tuesday after the First Sunday in June
 
-    MyDate := New Date("Jun 1")
-    MyDate.Add({Sundays:1})
-    MyDate.Add({Tuesdays:2})
-    MsgBox, % "Second Tuesday after the First Sunday in June '" . MyDate.Format("yyyy MMM dd, ddd") . "'"
+			>    MyDate := New Date("Jun 1")
+			>    MyDate.Add({Sundays:1})
+			>    MyDate.Add({Tuesdays:2})
+			>    MsgBox, % "Second Tuesday after the First Sunday in June '" . MyDate.Format("yyyy MMM dd, ddd") . "'"
 	
 	* Calculate the amount of time between two dates
 * Compairson functions that automatically evaluate a dates in a given format.
 * Reads most date formats and standardizes them into the autohotkey standard yyyyMMddHHmmss format.
  
 
+
+***
 ### Required
 
 	Authotkey v1.1.22 +
 
+
+***
 ### Install and Use: 
 
 	#Include DateTools.ahk
@@ -49,6 +56,8 @@ Note, this set of functions may not behave properly for dates before the 1600's.
 	DateTools.SyntaxExamples()
 
 
+
+***
 ### Syntax
 
 Full description of the syntax is in the comments of the Class Date. And more complex examples are availble in Class Datetools.SyntaxExamples
