@@ -19,19 +19,26 @@ Note, this set of functions may not behave properly for dates before the 1600's.
 	* Calculate complex operations like:
 		* 4th Thursday in November
 
-			>    MyDate := New Date("Nov 1")
-			>    MyDate.Format := "yyyy MMM dd, dddd
-			>    MsgBox, % "Thansksgiving will be on '" . MyDate.Add({Thrusdays:4}) . "'"
+			>     MyDate := New Date("Nov 1")
+			>     MyDate.Format := "yyyy MMM dd, dddd
+			>     MsgBox, % "Thansksgiving will be on '" . MyDate.Add({Thrusdays:4}) . "'"
 	
 		* Second Tuesday after the First Sunday in June
 
-			>    MyDate := New Date("Jun 1")
-			>    MyDate.Add({Sundays:1})
-			>    MyDate.Add({Tuesdays:2})
-			>    MsgBox, % "Second Tuesday after the First Sunday in June '" . MyDate.Format("yyyy MMM dd, ddd") . "'"
+			>     MyDate := New Date("Jun 1")
+			>     MyDate.Add({Sundays:1})
+			>     MyDate.Add({Tuesdays:2})
+			>     MsgBox, % "Second Tuesday after the First Sunday in June '" . MyDate.Format("yyyy MMM dd, ddd") . "'"
 	
 	* Calculate the amount of time between two dates
-* Compairson functions that automatically evaluate a dates in a given format.
+
+		>     FirstDate := New Date
+		>     SecondDate := New Date
+		>     SecondDate.Add({Score:-4, Years:-7})
+		>     TimeSpan := FirstDate.TimeSpan(SecondDate)
+		>     MsgBox, % DateTools.ReportOptions(TimeSpan)
+
+* Comparison functions that automatically evaluate a dates in a given format.
 * Reads most date formats and standardizes them into the autohotkey standard yyyyMMddHHmmss format.
  
 
