@@ -16,11 +16,11 @@ Note, this set of functions may not behave properly for dates before the 1600's.
 	
 	Today := New date
 	Today.Format := "ddd, yyyy MM dd"
+
 	strMessage := "Today is '" . Today.Format . "'"
-	strMessage := " and the time is '" . Today.Format("hh:mm:ss tt") . "'"
-	MsgBox, % strMessage 
-	
-	MsgBox, % "Four Score and Seven Years ago was '" . Today.Add({Score:-4, Years:-7}) . "'"
+	strMessage .= " and the time is '" . Today.Format("hh:mm:ss tt") . "'"
+	strMessage .= "`n`nFour Score and Seven Years ago was '"	
+	MsgBox, % strMessage  . Today.Add({Score:-4, Years:-7}) . "'"
 	
 	DateTools.SyntaxExamples()
 
