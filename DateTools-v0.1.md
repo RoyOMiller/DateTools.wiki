@@ -3,11 +3,31 @@ Builds a date object, complete with methods for manipulating dates and times, vi
 
 Note, this set of functions may not behave properly for dates before the 1600's.
 
+***
+### Required
+
+	Authotkey v1.1.22 +
+
+
+***
+### Install and Use: 
+
+	#Include DateTools.ahk
+	
+	Today := New date
+	Today.Format := "ddd, yyyy MM dd"
+	MsgBox, % "Today is '" . Today.Format . "' and the time is '" . Today.Format("hh:mm:ss tt") . "'"
+	
+	MsgBox, % "Four Score and Seven Years ago was '" . Today.Add({Score:-4, Years:-7}) . "'"
+	
+	DateTools.SyntaxExamples()
+
+
 
 ***
 ### Features
 
-**Date Math** 
+
 * Provides full control over adding or subtracting all units of time from seconds to centuries.
 	* With months or larger units of time, DateTools automatically deals with leapyear and last day of month paradoxes by selecting the actual last day of the month rather than moving into the next month. 
 		
@@ -34,33 +54,27 @@ Note, this set of functions may not behave properly for dates before the 1600's.
 
 		>     FirstDate := New Date
 		>     SecondDate := New Date
-		>     SecondDate.Add({Score:-4, Years:-7})
+		>     SecondDate.Add({Score:-1, Decades:1, Years:-1, Months:1, Days:-1, Hours:1, Minutes:-1 })
 		>     TimeSpan := FirstDate.TimeSpan(SecondDate)
 		>     MsgBox, % DateTools.ReportOptions(TimeSpan)
 
-* Comparison functions that automatically evaluate a dates in a given format.
-* Reads most date formats and standardizes them into the autohotkey standard yyyyMMddHHmmss format.
+* Comparison functions that automatically evaluate dates in a given format.
+
+	* Are two date times on the same day or month
+
+		>     MyDate:= New Date("20150125-185600")
+		>     MsgBox, % (MyDate.IsEqual("20150125-120000") ? "same day" : "not the same date")
+		>     MsgBox, % (MyDate.IsEqual("20150125-120000", "yyyyMM") ? "same Month" : "not the same Month")
+
+	* Is a given date between a date range
+
+		>     MyDate:= New Date("20200125")
+		>     MyDate.Till := "20100125"
+		>     MsgBox, % (MyDate.IsBetween("20150125-120000") ? "Is between" : "Is not between")
+
+* Reads most date formats and standardizes them into the autohotkey standard `yyyyMMddHHmmss` format.
  
 
-
-***
-### Required
-
-	Authotkey v1.1.22 +
-
-
-***
-### Install and Use: 
-
-	#Include DateTools.ahk
-	
-	Today := New date
-	Today.Format := "ddd, yyyy MM dd"
-	MsgBox, % "Today is '" . Today.Format . "'"
-	
-	MsgBox, % "Four Score and Seven Years ago was '" . Today.Add({Score:-4, Years:-7}) . "'"
-	
-	DateTools.SyntaxExamples()
 
 
 
